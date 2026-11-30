@@ -91,7 +91,7 @@
 
                                                 <ListPanel DataSource="{OptionViewModels}" Id="ToggledListPanel" LayoutImp.LayoutMethod="VerticalBottomToTop" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Center">
                                                   <ItemTemplate>
-                                                    <MissionLibraryOptionItemWidget />
+                                                    <MissionLibraryOptionItemWidget-1.4.1 />
                                                   </ItemTemplate>
                                                 </ListPanel>
 

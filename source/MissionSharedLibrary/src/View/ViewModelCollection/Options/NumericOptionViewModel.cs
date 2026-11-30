@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using MissionLibrary.View;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
@@ -14,6 +14,9 @@ namespace MissionSharedLibrary.View.ViewModelCollection.Options
         private float _max;
         private bool _isDiscrete;
         private bool _updateContinuously;
+        private readonly bool _previewUntilRelease;
+        private float _previewValue;
+        private bool _previewDirty;
 
 
         [DataSourceProperty]
@@ -41,11 +44,17 @@ namespace MissionSharedLibrary.View.ViewModelCollection.Options
         [DataSourceProperty]
         public float OptionValue
         {
-            get =>  _getValue();
+            get => _previewUntilRelease ? _previewValue : _getValue();
             set
             {
-                _setValue(value);
-                OnPropertyChangedWithValue(value, nameof(OptionValue));
+                if (_previewUntilRelease)
+                {
+                    if (float.IsNaN(value) || float.IsInfinity(value)) return;
+                    _previewValue = Math.Max(Min, Math.Min(Max, value));
+                    _previewDirty = _previewValue != _getValue();
+                }
+                else _setValue(value);
+                OnPropertyChangedWithValue(OptionValue, nameof(OptionValue));
                 OnPropertyChanged(nameof(OptionValueAsString));
             }
         }
@@ -79,8 +88,14 @@ namespace MissionSharedLibrary.View.ViewModelCollection.Options
         [DataSourceProperty]
         public string OptionValueAsString => !IsDiscrete ? OptionValue.ToString("F") : ((int)OptionValue).ToString();
 
+        // Keep the existing constructor for modules already built against this library.
         public NumericOptionViewModel(TextObject name, TextObject description, Func<float> getValue,
             Action<float> setValue, float min, float max, bool isDiscrete, bool updateContinuously)
+            : this(name, description, getValue, setValue, min, max, isDiscrete, updateContinuously, false)
+        { }
+
+        public NumericOptionViewModel(TextObject name, TextObject description, Func<float> getValue,
+            Action<float> setValue, float min, float max, bool isDiscrete, bool updateContinuously, bool previewUntilRelease)
             : base(name, description, OptionsVM.OptionsDataType.NumericOption)
         {
             _getValue = getValue;
@@ -88,14 +103,38 @@ namespace MissionSharedLibrary.View.ViewModelCollection.Options
             Min = min;
             Max = max;
             IsDiscrete = isDiscrete;
-            UpdateContinuously = updateContinuously;
+            _previewUntilRelease = previewUntilRelease;
+            _previewValue = _getValue();
+            UpdateContinuously = updateContinuously || previewUntilRelease;
         }
 
         public override void RefreshValues()
         {
             base.RefreshValues();
 
-            OptionValue = _getValue();
+            if (_previewUntilRelease)
+            {
+                _previewValue = _getValue();
+                _previewDirty = false;
+                NotifyValue();
+            }
+            else OptionValue = _getValue();
+        }
+
+        // The versioned slider template invokes this command on release.
+        public void ExecuteCommitPreview()
+        {
+            if (!_previewUntilRelease || !_previewDirty) return;
+            _setValue(_previewValue);
+            _previewValue = _getValue();
+            _previewDirty = false;
+            NotifyValue();
+        }
+
+        private void NotifyValue()
+        {
+            OnPropertyChangedWithValue(OptionValue, nameof(OptionValue));
+            OnPropertyChanged(nameof(OptionValueAsString));
         }
 
         public ViewModel GetViewModel()
@@ -107,6 +146,8 @@ namespace MissionSharedLibrary.View.ViewModelCollection.Options
         { }
 
         public void Cancel()
-        { }
+        {
+            if (_previewUntilRelease) RefreshValues();
+        }
     }
 }
