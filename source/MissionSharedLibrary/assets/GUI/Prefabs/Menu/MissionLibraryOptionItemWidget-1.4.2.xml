@@ -4,7 +4,7 @@
   <VisualDefinitions>
   </VisualDefinitions>
   <Window>
-    <OptionsItemWidget Id="OptionItem" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" ActionOption="ListPanel\Option\ActionOption" BooleanOption="ListPanel\Option\BooleanOption" BooleanToggleButtonWidget="ListPanel\Option\BooleanOption\BoolButton" GameKeyOption="ListPanel\Option\GameKeyOption" ImageIDs="@ImageIDs" InputOption="ListPanel\Option\InputOption" NumericOption="ListPanel\Option\NumericOption" OptionTypeID="@OptionTypeID" StringOption="ListPanel\Option\StringOption" DropdownWidget="ListPanel\Option\StringOption\DropdownParent" IsOptionEnabled="@IsEnabled">
+    <OptionsItemWidget Id="OptionItem" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" ActionOption="ListPanel\Option\ActionOption" BooleanOption="ListPanel\Option\BooleanOption" BooleanToggleButtonWidget="ListPanel\Option\BooleanOption\BoolButton" GameKeyOption="ListPanel\Option\GameKeyOption" ImageIDs="@ImageIDs" InputOption="ListPanel\Option\InputOption" NumericOption="ListPanel\Option\NumericOption" OptionTypeID="@OptionTypeID" StringOption="ListPanel\Option\StringOption" DropdownWidget="ListPanel\Option\StringOption\DropdownParent" IsOptionEnabled="@IsEnabled" IsEnabled="@IsEnabled" UpdateChildrenStates="true">
       <Children>
 
         <ListPanel Id="ListPanel" DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" LayoutImp.LayoutMethod="HorizontalLeftToRight">
