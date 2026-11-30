@@ -20,7 +20,7 @@ namespace MissionSharedLibrary.View
 
         private void AddMenuViews(MissionView entranceView)
         {
-            MissionStartingManager.AddMissionBehavior(entranceView, new OptionView(24, new Version(1, 4, 0)));
+            MissionStartingManager.AddMissionBehavior(entranceView, new OptionView(24, new Version(1, 4, 1)));
             MissionStartingManager.AddMissionBehavior(entranceView, new GameKeyConfigView(new Version(3, 0, 0)));
             MissionStartingManager.AddMissionBehavior(entranceView, new UsageView(26, new Version(1, 2, 0)));
         }
